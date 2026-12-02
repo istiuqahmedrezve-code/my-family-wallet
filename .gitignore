@@ -1,0 +1,5 @@
+# Never commit personal financial data
+*backup*.json
+family-wallet-*.csv
+*.csv
+.DS_Store

@@ -1,0 +1,23 @@
+{
+  "name": "My Family Wallet",
+  "short_name": "Family Wallet",
+  "description": "Family home expense & shopping tracker — budgets, receipt scanning, price comparison and savings.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14532d",
+  "theme_color": "#14532d",
+  "categories": ["finance", "productivity", "shopping"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Scan receipt", "url": "./#scan", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Add expense", "url": "./#add", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Shopping list", "url": "./#shopping", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}

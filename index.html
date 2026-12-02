@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My Family Wallet</title>
+  <meta name="description" content="Family home expense & shopping tracker — budgets, receipts, price comparison and savings.">
+  <meta name="theme-color" content="#14532d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Family Wallet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#dashboard" class="brand" aria-label="My Family Wallet home"><img src="icon-192.png" alt="" width="30" height="30"><span id="pageTitle">My Family Wallet</span></a>
+    <a href="#settings" class="icon-btn light" aria-label="Settings">⚙️</a>
+  </header>
+
+  <nav class="sidebar" aria-label="Main">
+    <a href="#dashboard" data-nav="dashboard">🏠 Dashboard</a>
+    <a href="#scan" data-nav="scan">📷 Scan receipt</a>
+    <a href="#add" data-nav="add">➕ Add expense</a>
+    <a href="#expenses" data-nav="expenses">📒 Expenses</a>
+    <a href="#shopping" data-nav="shopping">📝 Shopping lists</a>
+    <a href="#compare" data-nav="compare">🏷️ Compare prices</a>
+    <a href="#stores" data-nav="stores">📍 Stores &amp; GPS</a>
+    <a href="#budget" data-nav="budget">💰 Income &amp; budget</a>
+    <a href="#savings" data-nav="savings">🐷 Savings</a>
+    <a href="#reports" data-nav="reports">📊 Reports</a>
+    <a href="#family" data-nav="family">👨‍👩‍👧‍👦 Family</a>
+    <a href="#settings" data-nav="settings">⚙️ Settings</a>
+  </nav>
+
+  <main id="view" tabindex="-1"><p class="loading">Loading…</p></main>
+
+  <nav class="bottombar" aria-label="Quick">
+    <a href="#dashboard" data-nav="dashboard"><span>🏠</span>Home</a>
+    <a href="#scan" data-nav="scan"><span>📷</span>Scan</a>
+    <a href="#add" data-nav="add" class="primary"><span>➕</span>Add</a>
+    <a href="#shopping" data-nav="shopping"><span>📝</span>Shopping</a>
+    <a href="#more" data-nav="more"><span>☰</span>More</a>
+  </nav>
+
+  <div id="lock" class="lock" hidden>
+    <form id="lockForm" class="lock-card">
+      <img src="icon-192.png" alt="" width="64" height="64">
+      <h2>My Family Wallet</h2>
+      <label for="lockPin">Enter your PIN</label>
+      <input id="lockPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8">
+      <p id="lockMsg" class="neg" role="alert"></p>
+      <button class="btn">Unlock</button>
+      <button type="button" id="lockForgot" class="link small">Forgot PIN? Erase data on this device</button>
+    </form>
+  </div>
+
+  <div id="modal" hidden></div>
+  <div id="tip" class="tip" hidden role="tooltip"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p style="padding:20px">My Family Wallet needs JavaScript turned on.</p></noscript>
+  <script src="receipt.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
