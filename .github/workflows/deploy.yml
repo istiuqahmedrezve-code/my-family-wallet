@@ -1,0 +1,51 @@
+name: Deploy My Family Wallet
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v4
+
+      - name: Check that all app files were uploaded to the repository root
+        run: |
+          missing=0
+          for f in index.html styles.css app.js receipt.js manifest.json sw.js icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png; do
+            if [ ! -f "$f" ]; then echo "::error::Missing $f — upload the CONTENTS of the extracted ZIP to the top level of the repository (not inside a sub-folder)."; missing=1; fi
+          done
+          exit $missing
+
+      - name: Build the site folder (app files only — never personal data)
+        run: |
+          mkdir _site
+          cp index.html styles.css app.js receipt.js manifest.json sw.js ./*.png _site/
+          touch _site/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
